@@ -1,629 +1,615 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบเรียนรู้ชีววิทยา - ความหลากหลายทางชีวภาพ อนุกรมวิธาน มอเนอรา & โพรทิสตา</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Sarabun', sans-serif;
-      background-color: #f4f7f6;
-      color: #333;
-    }
-    .navbar {
-      background: linear-gradient(135deg, #1e3c72, #2a5298);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    }
-    .hero-header {
-      background: linear-gradient(135deg, #2b5876, #4e4376);
-      color: white;
-      padding: 50px 0;
-      border-radius: 0 0 25px 25px;
-      margin-bottom: 30px;
-    }
-    .nav-pills .nav-link {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #4e4376;
-      border-radius: 30px;
-      padding: 10px 25px;
-      margin: 0 5px;
-      transition: all 0.3s;
-    }
-    .nav-pills .nav-link.active {
-      background-color: #2a5298;
-      color: white;
-      box-shadow: 0 4px 8px rgba(42,82,152,0.3);
-    }
-    .card-custom {
-      border: none;
-      border-radius: 15px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      margin-bottom: 25px;
-      background-color: white;
-      transition: transform 0.2s;
-    }
-    .card-custom:hover {
-      transform: translateY(-3px);
-    }
-    .card-header-custom {
-      background-color: #f8f9fa;
-      border-bottom: 2px solid #e9ecef;
-      border-radius: 15px 15px 0 0 !important;
-      padding: 15px 20px;
-      font-weight: 700;
-      color: #1e3c72;
-    }
-    .badge-topic {
-      background-color: #eef2f5;
-      color: #2a5298;
-      font-size: 0.9rem;
-      padding: 6px 12px;
-      border-radius: 20px;
-    }
-    .quiz-option {
-      cursor: pointer;
-      border: 2px solid #e9ecef;
-      border-radius: 10px;
-      padding: 12px 18px;
-      margin-bottom: 10px;
-      transition: all 0.2s;
-    }
-    .quiz-option:hover {
-      background-color: #f0f4f8;
-      border-color: #2a5298;
-    }
-    .quiz-option.selected {
-      border-color: #2a5298;
-      background-color: #e8f0fe;
-    }
-    .quiz-option.correct {
-      border-color: #28a745;
-      background-color: #d4edda;
-      color: #155724;
-    }
-    .quiz-option.incorrect {
-      border-color: #dc3545;
-      background-color: #f8d7da;
-      color: #721c24;
-    }
-    .explanation-box {
-      background-color: #eef7ff;
-      border-left: 4px solid #007bff;
-      padding: 15px;
-      border-radius: 5px;
-      margin-top: 15px;
-    }
-    .fill-input {
-      border: 1px solid #ced4da;
-      border-bottom: 2px solid #2a5298;
-      border-radius: 4px;
-      padding: 2px 8px;
-      width: 160px;
-      display: inline-block;
-      margin: 0 5px;
-    }
-    .table-custom th {
-      background-color: #2a5298;
-      color: white;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-    <div class="container">
-      <a class="navbar-brand fw-bold fs-4" href="#"><i class="fa-solid fa-dna me-2"></i>BioPakky Learning Hub</a>
-      <span class="navbar-text text-white-50">ชีววิทยา: สไลด์หน้า 1-58</span>
-    </div>
-  </nav>
-
-  <!-- Hero Header -->
-  <div class="hero-header text-center">
-    <div class="container">
-      <h1 class="fw-bold mb-3">คลังบทเรียนและข้อสอบชีววิทยา</h1>
-      <p class="lead opacity-90">ครอบคลุมความหลากหลายทางชีวภาพ อนุกรมวิธาน กำเนิดชีวิต มอเนอรา และโพรทิสตา</p>
-      <div class="d-flex justify-content-center mt-4">
-        <ul class="nav nav-pills bg-white p-2 border-0 shadow-sm" style="border-radius: 35px;" id="mainTab" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="learn-tab" data-bs-toggle="tab" data-bs-target="#learn" type="button"><i class="fa-solid fa-book-open me-2"></i>บทเรียนแบบละเอียด</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="summary-tab" data-bs-toggle="tab" data-bs-target="#summary" type="button"><i class="fa-solid fa-list-check me-2"></i>สรุปย่อทบทวน</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="quiz-tab" data-bs-toggle="tab" data-bs-target="#quiz" type="button"><i class="fa-solid fa-pen-to-square me-2"></i>คลังข้อสอบ (กา & เขียน)</button>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="container pb-5">
-    <div class="tab-content" id="mainTabContent">
-
-      <!-- TAB 1: บทเรียนแบบละเอียด -->
-      <div class="tab-pane fade show active" id="learn" role="tabpanel">
-        
-        <!-- บทที่ 1 -->
-        <div class="card card-custom">
-          <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
-            <span>บทที่ 1: ความหลากหลายทางชีวภาพ (Biodiversity)</span>
-            <span class="badge badge-topic">หน้า 1-5</span>
-          </div>
-          <div class="card-body p-4">
-            <p>ความหลากหลายทางชีวภาพ หมายถึง การมีสิ่งมีชีวิตหลากหลายชนิดมาอยู่อาศัยร่วมกัน ณ สถานที่หนึ่งหรือในระบบนิเวศ ประกอบด้วย 3 องค์ประกอบหลัก:</p>
-            <div class="row mt-3">
-              <div class="col-md-4 mb-3">
-                <div class="p-3 border rounded-3 bg-light h-100">
-                  <h6 class="fw-bold text-primary"><i class="fa-solid fa-fingerprint me-2"></i>1. ทางพันธุกรรม (Genetic Diversity)</h6>
-                  <p class="small text-muted mb-0">ความแตกต่างระดับยีน/DNA ของสิ่งมีชีวิตสปีชีส์เดียวกัน เช่น มนุษย์มีสีผิว สีตา กรุ๊ปเลือดต่างกัน หรือลายของเต่าทองที่มีรูปแบบต่างกัน</p>
-                </div>
-              </div>
-              <div class="col-md-4 mb-3">
-                <div class="p-3 border rounded-3 bg-light h-100">
-                  <h6 class="fw-bold text-success"><i class="fa-solid fa-paw me-2"></i>2. ของสปีชีส์ (Species Diversity)</h6>
-                  <p class="small text-muted mb-0">ความหลากหลายของชนิดสิ่งมีชีวิตที่อยู่ในพื้นที่เดียวกัน เช่น ในป่ามีทั้ง ช้าง เสือ หมี ลิง ไดโนเสาร์ นก และต้นไม้หลายชนิด</p>
-                </div>
-              </div>
-              <div class="col-md-4 mb-3">
-                <div class="p-3 border rounded-3 bg-light h-100">
-                  <h6 class="fw-bold text-warning"><i class="fa-solid fa-tree me-2"></i>3. ของระบบนิเวศ (Ecological Diversity)</h6>
-                  <p class="small text-muted mb-0">ความหลากหลายของถิ่นที่อยู่ สภาพแวดล้อม เช่น ขั้วโลกน้ำแข็ง ทะเลทราย ป่าดิบชื้น ทะเลมหาสมุทร</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- บทที่ 2 -->
-        <div class="card card-custom">
-          <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
-            <span>บทที่ 2: มาตราธรณีกาล อนุกรมวิธาน และหลักฐานวิวัฒนาการ</span>
-            <span class="badge badge-topic">หน้า 6-27</span>
-          </div>
-          <div class="card-body p-4">
-            <h5 class="fw-bold text-dark">มาตราธรณีกาล (Geologic Time Scale)</h5>
-            <p>แบ่งเป็น 4 บรมยุค (Eon): Hadean, Archean, Proterozoic (เริ่มมีสิ่งมีชีวิตเซลล์เดียว เช่น แบคทีเรียและสาหร่ายสีเขียวแกมน้ำเงิน) และ Phanerozoic</p>
-            <p>บรมยุค Phanerozoic แบ่งเป็น 3 มหายุค (Era):</p>
-            <ul>
-              <li><strong>Paleozoic Era:</strong> ยุคกำเนิดปลา อพยพขึ้นบก ยุค Carboniferous มีเฟิร์นยักษ์และป่าไม้เต็มพื้นที่กลายเป็นถ่านหิน แมลงปอยักษ์ ไทรโลไบต์สูญพันธุ์ปลายยุคนี้</li>
-              <li><strong>Mesozoic Era:</strong> ยุคของไดโนเสาร์ พืชเมล็ดเปลือย สัตว์เลื้อยคลานครองโลก เริ่มพบไม้ดอก และปลายยุคไดโนเสาร์สูญพันธุ์</li>
-              <li><strong>Cenozoic Era:</strong> ยุคของสัตว์เลี้ยงลูกด้วยนม ไม้ดอกเจริญเต็มที่ มนุษย์ปัจจุบันอยู่ในยุคนี้</li>
-            </ul>
-
-            <hr class="my-4">
-
-            <h5 class="fw-bold text-dark">หลักฐานการจัดหมวดหมู่สิ่งมีชีวิต</h5>
-            <ol>
-              <li><strong>ซากดึกดำบรรพ์ (Fossils):</strong> เช่น ซากอาร์คีออปเทอริกซ์ ( Archaeopteryx - นกโบราณ), ไทรโลไบต์</li>
-              <li><strong>กายวิภาคเปรียบเทียบ:</strong>
-                <ul>
-                  <li><strong>Homologous structure:</strong> ต้นกำเนิดโครงสร้างเหมือนกัน แต่ทำหน้าที่ต่างกัน (แสดงความใกล้ชิดทางวิวัฒนาการ) เช่น แขนมนุษย์ ขาแมว ครีบวาฬ ปีกค้างคาว</li>
-                  <li><strong>Analogous structure:</strong> โครงสร้างกำเนิดต่างกัน แต่ทำหน้าที่เหมือนกัน เช่น ปีกค้างคาว ปีกนก ปีกผีเสื้อ</li>
-                </ul>
-              </li>
-              <li><strong>วิทยาเอ็มบริโอเปรียบเทียบ:</strong> ตัวอ่อนระยะต้นของสัตว์มีกระดูกสันหลังมีช่องเหงือกและหางเหมือนกัน</li>
-              <li><strong>ชีววิทยาระดับโมเลกุล:</strong> เปรียบเทียบ DNA/RNA/โปรตีน ได้รับการยอมรับมากที่สุดในปัจจุบัน</li>
-              <li><strong>ชีวภูมิศาสตร์:</strong> การกระจายตัวของสิ่งมีชีวิตตามภูมิภาค เช่น ตระกูลอูฐและอูฐลามา</li>
-            </ol>
-
-            <hr class="my-4">
-
-            <h5 class="fw-bold text-dark">อนุกรมวิธาน (Taxonomy) และการตั้งชื่อ</h5>
-            <p><strong>การจัดลำดับหมู่:</strong> Kingdom -> Phylum -> Class -> Order -> Family -> Genus -> Species (จำง่ายๆ: อาณาจักร -> ไฟลัม -> ชั้น -> อันดับ -> วงศ์ -> สกุล -> สปีชีส์)</p>
-            <p><strong>ระบบชื่อวิทยาศาสตร์ (Binomial Nomenclature):</strong> ริเริ่มโดย คาโรลัส ลินเนียส (Carolus Linnaeus)</p>
-            <ul>
-              <li>ประกอบด้วย 2 ส่วน: ชื่อสกุล (Genus) ขึ้นต้นด้วยตัวพิมพ์ใหญ่ + ชื่อสปีชีส์ (Specific epithet) เป็นตัวพิมพ์เล็ก</li>
-              <li>ต้องเขียนด้วยตัวเอน หรือขีดเส้นใต้แยกกัน เช่น <i>Homo sapiens</i> หรือ <u>Homo</u> <u>sapiens</u></li>
-            </ul>
-            <p><strong>ไดโคโตมัสคีย์ (Dichotomous Key):</strong> เครื่องมือใช้ระบุชนิดสิ่งมีชีวิตโดยพิจิารณาความแตกต่างทีละคู่ (ไม่สามารถบอกความสัมพันธ์ทางวิวัฒนาการได้)</p>
-          </div>
-        </div>
-
-        <!-- บทที่ 3 -->
-        <div class="card card-custom">
-          <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
-            <span>บทที่ 3: กำเนิดของสิ่งมีชีวิตและวิวัฒนาการของเซลล์</span>
-            <span class="badge badge-topic">หน้า 28-36</span>
-          </div>
-          <div class="card-body p-4">
-            <h5 class="fw-bold text-dark">กำเนิดชีวิตตามสมมติฐานทางเคมี</h5>
-            <ul>
-              <li><strong>โอพาริน (Oparin):</strong> เสนอว่าสิ่งมีชีวิตเกิดจากวิวัฒนาการทางเคมี สังเคราะห์สารอินทรีย์จากโมเลกุลง่ายๆ ในบรรยากาศโบราณ</li>
-              <li><strong>สแตนเลย์ มิลเลอร์ (Stanley Miller):</strong> ทดลองจำลองสภาวะโลกโบราณ (ใช้กระแสไฟฟ้ากระตุ้นแก๊ส CH₄, NH₃, H₂O, H₂) พบสารชีวโมเลกุลอย่างง่าย เช่น กรดอะมิโน ยูเรีย เบสพิวรีน/ไพริมิดีน (สันนิษฐานว่า RNA เกิดก่อน DNA)</li>
-              <li><strong>ซิดนีย์ ฟอกซ์ (Sidney Fox):</strong> แสดงให้เห็นว่ากรดอะมิโนโดนความร้อนรวมตัวเกิดเป็นเซลล์เริ่มแรกที่มีการเพิ่มจำนวนโดยการแตกหน่อ</li>
-            </ul>
-
-            <hr class="my-4">
-
-            <h5 class="fw-bold text-dark">การเกิดเซลล์โพรคาริโอตและยูคาริโอต</h5>
-            <ul>
-              <li><strong>กำเนิดโพรคาริโอต:</strong> เซลล์แรกเริ่มไม่ใช้ออกซิเจน มีโครงสร้างง่าย มีนิวคลีออยด์ ต่อมาวิวัฒนาการจนสังเคราะห์ด้วยแสงได้</li>
-              <li><strong>กำเนิดยูคาริโอต (Endosymbiotic Theory):</strong>
-                <ol>
-                  <li>เยื่อหุ้มเซลล์คอดเว้าเข้ามาล้อมสารพันธุกรรม กลายเป็นนิวเคลียสและ Endoplasmic Reticulum (ER)</li>
-                  <li><strong>ไมโทคอนเดรีย:</strong> เกิดจากเซลล์ยูคาริโอตเริ่มแรกโอบล้อมจับกินโพรคาริโอตที่หายใจแบบใช้ออกซิเจนเข้ามาอยู่ร่วมกัน</li>
-                  <li><strong>คลอโรพลาสต์:</strong> เกิดจากการโอบล้อมจับกินโพรคาริโอตที่สังเคราะห์ด้วยแสงได้ (เช่น ไซยาโนแบคทีเรีย) เข้าไปในเซลล์</li>
-                </ol>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- บทที่ 4 -->
-        <div class="card card-custom">
-          <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
-            <span>บทที่ 4: อาณาจักรมอเนอรา (Kingdom Monera) & โดเมนของสิ่งมีชีวิต</span>
-            <span class="badge badge-topic">หน้า 37-58</span>
-          </div>
-          <div class="card-body p-4">
-            <h5 class="fw-bold text-dark">การแบ่งโดเมน (3 Domains Model โดย Carl Woese)</h5>
-            <div class="table-responsive">
-              <table class="table table-bordered table-custom text-center align-middle">
-                <thead>
-                  <tr>
-                    <th>ลักษณะ</th>
-                    <th>Bacteria</th>
-                    <th>Archaea</th>
-                    <th>Eukarya</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>เยื่อหุ้มนิวเคลียส / ออร์แกเนลล์มีเยื่อหุ้ม</td>
-                    <td>ไม่มี</td>
-                    <td>ไม่มี</td>
-                    <td>มี</td>
-                  </tr>
-                  <tr>
-                    <td>Peptidoglycan ในผนังเซลล์</td>
-                    <td>มี</td>
-                    <td>ไม่มี</td>
-                    <td>ไม่มี</td>
-                  </tr>
-                  <tr>
-                    <td>ชนิดไรโบโซม</td>
-                    <td>70S</td>
-                    <td>70S</td>
-                    <td>80S</td>
-                  </tr>
-                  <tr>
-                    <td>การยับยั้งโดยยาปฏิชีวนะ Streptomycin</td>
-                    <td>ยับยั้ง</td>
-                    <td>ไม่ยับยั้ง</td>
-                    <td>ไม่ยับยั้ง</td>
-                  </tr>
-                  <tr>
-                    <td>ลักษณะโครโมโซม</td>
-                    <td>วงกลม (Circular)</td>
-                    <td>วงกลม (Circular)</td>
-                    <td>เส้นตรง (Linear)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <hr class="my-4">
-
-            <h5 class="fw-bold text-dark">ลักษณะสำคัญของกลุ่มในอาณาจักรมอเนอรา</h5>
-            <p><strong>1. รูปร่างแบคทีเรีย:</strong> ท่อน (Bacillus), กลม (Coccus), เกลียว (Spirillum)</p>
-            <p><strong>2. ผนังเซลล์:</strong> แกรมบวก (Gram-positive) มี Peptidoglycan หนา ย้อมติดสีม่วง/น้ำเงิน | แกรมลบ (Gram-negative) มี Peptidoglycan บาง และมีชั้น Lipopolysaccharide ย้อมติดสีชมพู/แดง</p>
-            <p><strong>3. กลุ่มอาร์เคียแบคทีเรีย (Archaebacteria):</strong> อยู่ในสภาพสุดขั้ว เช่น Euryarchaeota (ชอบเค็มจัด Halophile / สร้างมีเทน Methanogen), Crenarchaeota (ชอบร้อนจัด Thermophile / กรดจัด Acidophile)</p>
-            <p><strong>4. กลุ่มยูแบคทีเรีย (Eubacteria):</strong></p>
-            <ul>
-              <li><strong>Proteobacteria (แกรมลบ):</strong> Alpha (Rhizobium ปมรากถั่ว), Beta (Nitrosomonas ไนตริฟิเคชัน), Gamma (Salmonella อาหารเป็นพิษ, Purple sulfur bacteria), Delta (Myxobacteria), Epsilon (Helicobacter pylori โรคกระเพาะ)</li>
-              <li><strong>Chlamydias:</strong> ปรสิตในเซลล์ ก่อโรคหนองในเทียม</li>
-              <li><strong>Spirochetes:</strong> รูปเกลียว ก่อโรคซิฟิลิส (Treponema pallidum), โรคฉี่หนู (Leptospira)</li>
-              <li><strong>Gram-positive bacteria:</strong> ผนังเซลล์หนา เช่น Lactobacillus (ผลิตกรดแลกติก), Streptomyces (ทำยาปฏิชีวนะ), Bacillus anthracis (โรคแอนแทรกซ์)</li>
-              <li><strong>Cyanobacteria:</strong> แบคทีเรียสังเคราะห์ด้วยแสงได้ มีคลอโรฟิลล์เอ ตรึงไนโตรเจนได้ เช่น Anabaena, Nostoc</li>
-            </ul>
-
-            <hr class="my-4">
-
-            <h5 class="fw-bold text-dark">บทเรียนเพิ่มเติม: อาณาจักรโพรทิสตา (Kingdom Protista)</h5>
-            <p>เป็นสิ่งมีชีวิตกลุ่มยูคาริโอตแรกเริ่ม มีเยื่อหุ้มนิวเคลียส แบ่งตามการดำรงชีวิตได้ 3 กลุ่ม:</p>
-            <div class="row">
-              <div class="col-md-4">
-                <div class="p-3 border rounded">
-                  <h6 class="fw-bold text-primary">1. คล้ายสัตว์ (Protozoa)</h6>
-                  <p class="small text-muted mb-0">ผู้บริโภค เช่น Amoeba, Paramecium (ใช้ซิเลีย), Trypanosoma (โรคเหงาหลับ), Giardia (ลำไส้อักเสบท้องร่วง)</p>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="p-3 border rounded">
-                  <h6 class="fw-bold text-success">2. คล้ายพืช (Algae)</h6>
-                  <p class="small text-muted mb-0">ผู้ผลิต สังเคราะห์แสงได้ เช่น สาหร่ายสีเขียว (Spirogyra), ไดอะตอม (ผนังเซลล์ซิลิกา), สาหร่ายสีแดง (ทำวุ้น)</p>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="p-3 border rounded">
-                  <h6 class="fw-bold text-danger">3. คล้ายรา (Slime mold)</h6>
-                  <p class="small text-muted mb-0">ผู้ย่อยสลาย สารอินทรีย์ เช่น ราเมือกพลาสโมเดียม และราเมือกเซลลูลาร์</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- TAB 2: สรุปย่อทบทวน -->
-      <div class="tab-pane fade" id="summary" role="tabpanel">
-        <div class="row">
-          <div class="col-md-6 mb-4">
-            <div class="card card-custom h-100">
-              <div class="card-header card-header-custom"><i class="fa-solid fa-star text-warning me-2"></i>สรุปคีย์เวิร์ดสำคัญที่ออกสอบบ่อย</div>
-              <div class="card-body">
-                <ul class="list-group list-group-flush">
-                  <li class="list-group-item"><strong>มหายุคพาลีโอโซอิก (Paleozoic):</strong> กำเนิดปลา อพยพขึ้นบก ยุคถ่านหิน (Carboniferous - เฟิร์นยักษ์) และไทรโลไบต์สูญพันธุ์ปลายยุค</li>
-                  <li class="list-group-item"><strong>มหายุคมีโซโซอิก (Mesozoic):</strong> ยุคของไดโนเสาร์และพืชเมล็ดเปลือย</li>
-                  <li class="list-group-item"><strong> Homologous structure:</strong> ต้นกำเนิดเหมือน แต่หน้าที่ต่าง (เช่น แขนคน-ครีบวาฬ-ปีกค้างคาว) บอกวิวัฒนาการได้</li>
-                  <li class="list-group-item"><strong> Analogous structure:</strong> ต้นกำเนิดต่าง แต่หน้าที่เหมือน (เช่น ปีกนก-ปีกผีเสื้อ)</li>
-                  <li class="list-group-item"><strong>Endosymbiosis:</strong> ไมโทคอนเดรียเกิดจากแบคทีเรียใช้ออกซิเจน ส่วนคลอโรพลาสต์เกิดจากไซยาโนแบคทีเรียถูกเซลล์ใหญ่กลืนกิน</li>
-                  <li class="list-group-item"><strong>Lactobacillus:</strong> ยูแบคทีเรียแกรมบวก รูปท่อน (Bacillus) ผลิตกรดแลกติก</li>
-                  <li class="list-group-item"><strong>Streptomycin:</strong> ยาปฏิชีวนะที่ยับยั้งเฉพาะการเจริญของโดเมน Bacteria (ไม่ยับยั้ง Archaea และ Eukarya)</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 mb-4">
-            <div class="card card-custom h-100">
-              <div class="card-header card-header-custom"><i class="fa-solid fa-bolt text-danger me-2"></i>จุดจำผิดบ่อย (Watch Out!)</div>
-              <div class="card-body">
-                <div class="alert alert-warning mb-3">
-                  <strong>ข้อระวัง 1:</strong> ไดโคโตมัสคีย์ (Dichotomous Key) ใช้สำหรับ<b>จำแนกชนิดสิ่งมีชีวิตเท่านั้น</b> ไม่สามารถบอกความใกล้ชิดทางวิวัฒนาการได้
-                </div>
-                <div class="alert alert-warning mb-3">
-                  <strong>ข้อระวัง 2:</strong> อาร์เคียแบคทีเรีย (Archaea) ไม่มี Peptidoglycan ในผนังเซลล์ และมีไรโบโซม 70S แต่ไม่ถูกยับยั้งด้วยยา Streptomycin
-                </div>
-                <div class="alert alert-warning mb-0">
-                  <strong>ข้อระวัง 3:</strong> ไซยาโนแบคทีเรียเป็นโพรคาริโอต (แบคทีเรีย) แม้สังเคราะห์แสงได้แต่<b>ไม่มีคลอโรพลาสต์</b> แต่มีรงควัตถุคลอโรฟิลล์เอลอยอยู่ในไซโทพลาซึม
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: คลังข้อสอบ (กา & เขียน) -->
-      <div class="tab-pane fade" id="quiz" role="tabpanel">
-        
-        <!-- SECTION 1: ข้อสอบแบบเลือกตอบ / ถูกผิด -->
-        <div class="card card-custom mb-4">
-          <div class="card-header card-header-custom bg-primary text-white">
-            <h5 class="mb-0"><i class="fa-solid fa-list-ol me-2"></i>ส่วนที่ 1: ข้อสอบแบบปรนัยและตรวจสอบความถูกต้อง (อิงแนวข้อสอบจริง)</h5>
-          </div>
-          <div class="card-body p-4">
-
-            <!-- ข้อ 1 -->
-            <div class="mb-4 pb-3 border-bottom" id="q1-container">
-              <h6 class="fw-bold">ข้อ 1: พิจารณาข้อความต่อไปนี้ "ความหลากหลายทางพันธุกรรม คือความหลากหลายของชนิดสิ่งมีชีวิตทั้งหมดบนโลก" ข้อความนี้ถูกต้องหรือไม่?</h6>
-              <div class="quiz-option" onclick="checkChoice(1, false, 'ผิด! เพราะความหลากหลายทางพันธุกรรม (Genetic Diversity) คือความแตกต่างระดับยีนในสิ่งมีชีวิตสปีชีส์เดียวกัน ส่วนความหลากหลายของชนิดสิ่งมีชีวิตคือ ความหลากหลายของสปีชีส์ (Species Diversity)')">ก. ถูกต้อง</div>
-              <div class="quiz-option" onclick="checkChoice(1, true, 'ถูกต้องครับ! ความหลากหลายทางพันธุกรรมอ้างอิงความแตกต่างระดับยีนภายในสิ่งมีชีวิตชนิดเดียวกัน ไม่ใช่ความหลากหลายของชนิดทั้งหมด')">ข. ไม่ถูกต้อง (เป็นข้อความที่ผิด)</div>
-              <div id="q1-explanation" class="explanation-box d-none"></div>
-            </div>
-
-            <!-- ข้อ 2 -->
-            <div class="mb-4 pb-3 border-bottom" id="q2-container">
-              <h6 class="fw-bold">ข้อ 2: บรมยุคใดเป็นบรมยุคแรกที่เริ่มพบสิ่งมีชีวิต และมหายุคใดที่เป็นยุคของสัตว์เลื้อยคลานและไดโนเสาร์?</h6>
-              <div class="quiz-option" onclick="checkChoice(2, false, 'ยังไม่ถูกต้องครับ! Archean พบสิ่งมีชีวิตแรกเริ่ม แต่ยุคไดโนเสาร์คือ Mesozoic')">ก. Hadean และ Paleozoic</div>
-              <div class="quiz-option" onclick="checkChoice(2, true, 'ถูกต้องครับ! Archean/Proterozoic เริ่มพบสิ่งมีชีวิตเซลล์เดียว และ Mesozoic คือมหายุคของไดโนเสาร์และพืชเมล็ดเปลือย')">ข. Archean และ Mesozoic</div>
-              <div class="quiz-option" onclick="checkChoice(2, false, 'ผิดครับ! Cenozoic เป็นมหายุคของสัตว์เลี้ยงลูกด้วยนม')">ค. Proterozoic และ Cenozoic</div>
-              <div id="q2-explanation" class="explanation-box d-none"></div>
-            </div>
-
-            <!-- ข้อ 3 -->
-            <div class="mb-4 pb-3 border-bottom" id="q3-container">
-              <h6 class="fw-bold">ข้อ 3: ข้อใดกล่าวถึงทฤษฎี Endosymbiotic Theory ในการเกิดเซลล์ยูคาริโอตได้ถูกต้องที่สุด?</h6>
-              <div class="quiz-option" onclick="checkChoice(3, false, 'ผิดครับ! ไมโทคอนเดรียเกิดจากแบคทีเรียที่ใช้ออกซิเจน ไม่ใช่สังเคราะห์แสง')">ก. ไมโทคอนเดรียเกิดจากการที่เซลล์โพรคาริโอตสังเคราะห์แสงโดนกลืนกิน</div>
-              <div class="quiz-option" onclick="checkChoice(3, true, 'ถูกต้องครับ! ไมโทคอนเดรียเกิดจากแบคทีเรียหายใจแบบใช้ออกซิเจนถูกกลืนกิน ส่วนคลอโรพลาสต์เกิดจากแบคทีเรียสังเคราะห์แสง (เช่น ไซยาโนแบคทีเรีย) ถูกกลืนกิน')">ข. ไมโทคอนเดรียเกิดจากแบคทีเรียใช้ออกซิเจนถูกกลืนกิน และคลอโรพลาสต์เกิดจากแบคทีเรียสังเคราะห์แสงถูกกลืนกิน</div>
-              <div class="quiz-option" onclick="checkChoice(3, false, 'ผิดครับ! นิวเคลียสเกิดจากการคอดเว้าของเยื่อหุ้มเซลล์ ไม่ใช่การกลืนกิน')">ค. นิวเคลียสและไมโทคอนเดรียเกิดจากการกลืนกินแบคทีเรียโบราณพร้อมกัน</div>
-              <div id="q3-explanation" class="explanation-box d-none"></div>
-            </div>
-
-            <!-- ข้อ 4 -->
-            <div class="mb-4 pb-3 border-bottom" id="q4-container">
-              <h6 class="fw-bold">ข้อ 4: การทดลองของสแตนเลย์ มิลเลอร์ (Stanley Miller) สามารถพิสูจน์สิ่งใด?</h6>
-              <div class="quiz-option" onclick="checkChoice(4, true, 'ถูกต้องครับ! มิลเลอร์พิสูจน์แนวคิดของโอพารินว่าสารอนินทรีย์ง่ายๆ สามารถสังเคราะห์เกิดเป็นสารอินทรีย์อย่างง่าย เช่น กรดอะมิโน ได้จริง')">ก. เซลล์เริ่มแรกเกิดจากสารอนินทรีย์เปลี่ยนเป็นสารอินทรีย์อย่างง่าย (กรดอะมิโน) โดยใช้พลังงานกระตุ้น</div>
-              <div class="quiz-option" onclick="checkChoice(4, false, 'ผิดครับ! มิลเลอร์ไม่ได้สังเคราะห์เซลล์ยูคาริโอตสำเร็จ')">ข. เซลล์ยูคาริโอตสามารถสร้างขึ้นได้ในห้องทดลอง</div>
-              <div class="quiz-option" onclick="checkChoice(4, false, 'ผิดครับ! มิลเลอร์พบสารอินทรีย์โมเลกุลเล็ก ไม่ใช่ DNA สมบูรณ์')">ค. สารพันธุกรรม DNA สามารถเกิดขึ้นได้เองทันทีในอ่างน้ำร้อน</div>
-              <div id="q4-explanation" class="explanation-box d-none"></div>
-            </div>
-
-            <!-- ข้อ 5 -->
-            <div class="mb-4 pb-3" id="q5-container">
-              <h6 class="fw-bold">ข้อ 5: ยาปฏิชีวนะ Streptomycin มีผลยับยั้งการเจริญเติบโตของสิ่งมีชีวิตในโดเมนใด?</h6>
-              <div class="quiz-option" onclick="checkChoice(5, true, 'ถูกต้องครับ! Streptomycin ยับยั้งเฉพาะโดเมน Bacteria เท่านั้น แต่ไม่ยับยั้ง Archaea และ Eukarya')">ก. โดเมน Bacteria เท่านั้น</div>
-              <div class="quiz-option" onclick="checkChoice(5, false, 'ผิดครับ! Streptomycin ไม่ยับยั้ง Archaea')">ข. โดเมน Bacteria และ Archaea</div>
-              <div class="quiz-option" onclick="checkChoice(5, false, 'ผิดครับ! ยาปฏิชีวนะไม่ได้ยับยั้งสิ่งมีชีวิตทุกโดเมน')">ค. ทุกโดเมนสิ่งมีชีวิต</div>
-              <div id="q5-explanation" class="explanation-box d-none"></div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- SECTION 2: ข้อสอบแบบเติมคำ (Fill in the blanks) -->
-        <div class="card card-custom mb-4">
-          <div class="card-header card-header-custom bg-success text-white">
-            <h5 class="mb-0"><i class="fa-solid fa-pen me-2"></i>ส่วนที่ 2: แบบฝึกหัดเติมคำในช่องว่างให้ถูกต้อง (อิงชุดข้อสอบเก่า)</h5>
-          </div>
-          <div class="card-body p-4">
-            
-            <form id="fillQuizForm">
-              <div class="mb-4">
-                <p><strong>2.1</strong> มหายุคที่มีสิ่งมีชีวิตมีความหลากหลายมากที่สุด คือยุค 
-                  <input type="text" class="fill-input" id="fill1"> และยุคที่มีสิ่งมีชีวิตน้อยที่สุด คือยุค 
-                  <input type="text" class="fill-input" id="fill2">
-                </p>
-              </div>
-
-              <div class="mb-4">
-                <p><strong>2.2</strong> ยุคที่เต็มไปด้วยซากพืชและต่อมากลายเป็นถ่านหิน คือ มหายุค 
-                  <input type="text" class="fill-input" id="fill3">
-                </p>
-              </div>
-
-              <div class="mb-4">
-                <p><strong>2.3</strong> แบคทีเรีย <i>Lactobacillus</i> sp. เป็นแบคทีเรียแกรม 
-                  <input type="text" class="fill-input" id="fill4" placeholder="บวก / ลบ"> ที่มีรูปร่างแบบ 
-                  <input type="text" class="fill-input" id="fill5" placeholder="ท่อน / กลม / เกลียว"> ซึ่งย้อมติดสี 
-                  <input type="text" class="fill-input" id="fill6" placeholder="ม่วง / ชมพู">
-                </p>
-              </div>
-
-              <div class="mb-4">
-                <p><strong>2.4</strong> แบคทีเรียกลุ่ม 
-                  <input type="text" class="fill-input" id="fill7" placeholder="เช่น Euryarchaeota"> เป็นแบคทีเรียที่สามารถพบได้ในบริเวณที่มีความเค็มจัด และบริเวณที่มีสภาพไร้แก๊ส 
-                  <input type="text" class="fill-input" id="fill8">
-                </p>
-              </div>
-
-              <div class="mb-4">
-                <p><strong>2.5</strong> ไดโนเสาร์เริ่มพบในยุค 
-                  <input type="text" class="fill-input" id="fill9"> และสูญพันธุ์ในปลายมหายุค 
-                  <input type="text" class="fill-input" id="fill10">
-                </p>
-              </div>
-
-              <div class="mb-4">
-                <p><strong>2.6</strong> แบคทีเรียแกรมลบย้อมติดสีชมพู/แดง เนื่องจากมีชั้น 
-                  <input type="text" class="fill-input" id="fill11"> แทรกอยู่ชั้นนอกสุด และมีผนังเซลล์ Peptidoglycan ที่ 
-                  <input type="text" class="fill-input" id="fill12" placeholder="หนา / บาง">
-                </p>
-              </div>
-
-              <button type="button" class="btn btn-success px-4 py-2" onclick="checkFillAnswers()"><i class="fa-solid fa-check me-2"></i>ตรวจคำตอบส่วนเติมคำ</button>
-            </form>
-
-            <div id="fillResult" class="mt-4 d-none"></div>
-
-          </div>
-        </div>
-
-        <!-- SECTION 3: ข้อสอบแบบเขียนตอบเชิงวิเคราะห์ -->
-        <div class="card card-custom">
-          <div class="card-header card-header-custom bg-dark text-white">
-            <h5 class="mb-0"><i class="fa-solid fa-align-left me-2"></i>ส่วนที่ 3: ข้อสอบแบบเขียนบรรยายเชิงวิเคราะห์ (อิงข้อสอบเก่า)</h5>
-          </div>
-          <div class="card-body p-4">
-
-            <div class="mb-4">
-              <h6 class="fw-bold text-primary">โจทย์อัตนัยข้อที่ 1:</h6>
-              <p>หากนักเรียนต้องการพิสูจน์ว่าสิ่งมีชีวิตชนิดใหม่ที่ค้นพบ จัดเป็นสิ่งมีชีวิตประเภท <strong>โพรคาริโอต (Prokaryote)</strong> หรือ <strong>ยูคาริโอต (Eukaryote)</strong> นักเรียนสามารถใช้หลักเกณฑ์ใดในการพิสูจน์ได้บ้าง จงยกตัวอย่างมา 2 เกณฑ์ พร้อมอธิบายประกอบ</p>
-              
-              <textarea class="form-control mb-3" rows="4" placeholder="พิมพ์คำตอบของคุณที่นี่..." id="essayInput"></textarea>
-
-              <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#essaySolution">
-                <i class="fa-solid fa-lightbulb me-2"></i>ดูแนวคำตอบและเกณฑ์การให้คะแนน
-              </button>
-
-              <div class="collapse mt-3" id="essaySolution">
-                <div class="card card-body bg-light border-primary">
-                  <h6 class="fw-bold text-success"><i class="fa-solid fa-circle-check me-2"></i>แนวทางคำตอบสมบูรณ์ (ได้คะแนนเต็ม):</h6>
-                  <p>สามารถเลือกใช้หลักเกณฑ์ในการพิสูจน์ได้ดังนี้ (เลือกตอบอย่างน้อย 2 ข้อ):</p>
-                  <ol>
-                    <li><strong>เกณฑ์เยื่อหุ้มนิวเคลียส (Nuclear Membrane):</strong> 
-                      <ul>
-                        <li>หากเป็นเซลล์<u>โพรคาริโอต</u> จะ<b>ไม่มีเยื่อหุ้มนิวเคลียส</b> สารพันธุกรรมจะลอยอยู่ในไซโทพลาซึม เรียกว่า นิวคลีออยด์ (Nucleoid)</li>
-                        <li>หากเป็นเซลล์<u>ยูคาริโอต</u> จะ<b>มีเยื่อหุ้มนิวเคลียส</b> ล้อมรอบสารพันธุกรรมแยกออกจากไซโทพลาซึมอย่างชัดเจน</li>
-                      </ul>
-                    </li>
-                    <li><strong>เกณฑ์ออร์แกเนลล์ที่มีเยื่อหุ้ม (Membrane-bound Organelles):</strong>
-                      <ul>
-                        <li>เซลล์โพรคาริโอตจะ<b>ไม่มีออร์แกเนลล์ที่มีเยื่อหุ้ม</b> เช่น ไมโทคอนเดรีย, คลอโรพลาสต์, ER หรือ โกลจิบอดี</li>
-                        <li>เซลล์ยูคาริโอตจะ<b>มีออร์แกเนลล์ที่มีเยื่อหุ้ม</b> ทำหน้าที่เฉพาะภายในเซลล์</li>
-                      </ul>
-                    </li>
-                    <li><strong>เกณฑ์ลักษณะสารพันธุกรรมและโปรตีนฮีสโตน (DNA & Histone Protein):</strong>
-                      <ul>
-                        <li>โพรคาริโอตส่วนใหญ่มี DNA เป็นวงกลม (Circular DNA) และ<b>ไม่มีโปรตีนฮีสโตน</b> พันรอบ DNA (ยกเว้น Archaea บางชนิด)</li>
-                        <li>ยูคาริโอตมี DNA เป็นสายเส้นตรง (Linear DNA) และ<b>มีโปรตีนฮีสโตน</b> พันรอบจับตัวเป็นโครโมโซม</li>
-                      </ul>
-                    </li>
-                    <li><strong>เกณฑ์ชนิดของไรโบโซม (Ribosome type):</strong>
-                      <ul>
-                        <li>โพรคาริโอตมีไรโบโซมขนาด <b>70S</b></li>
-                        <li>ยูคาริโอตมีไรโบโซมขนาด <b>80S</b> ในไซโทพลาซึม</li>
-                      </ul>
-                    </li>
-                  </ol>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // ตรวจข้อสอบปรนัย
-    function checkChoice(qNum, isCorrect, explanation) {
-      const container = document.getElementById(`q${qNum}-container`);
-      const options = container.querySelectorAll('.quiz-option');
-      const expBox = document.getElementById(`q${qNum}-explanation`);
-
-      options.forEach(opt => {
-        opt.classList.remove('selected', 'correct', 'incorrect');
-      });
-
-      event.currentTarget.classList.add(isCorrect ? 'correct' : 'incorrect');
-      expBox.classList.remove('d-none');
-      expBox.innerHTML = `<strong><i class="fa-solid fa-circle-info me-2"></i>เฉลยและคำอธิบาย:</strong> ${explanation}`;
-    }
-
-    // ตรวจข้อสอบเติมคำ
-    function checkFillAnswers() {
-      const answers = {
-        fill1: ['cenozoic', 'มีโซโซอิก', 'ซีโนโซอิก', 'mesozoic'],
-        fill2: ['hadean', 'เฮเดียน'],
-        fill3: ['paleozoic', 'พาลีโอโซอิก'],
-        fill4: ['บวก', 'positive'],
-        fill5: ['ท่อน', 'bacillus'],
-        fill6: ['ม่วง', 'น้ำเงิน'],
-        fill7: ['euryarchaeota', 'ยูริอาร์เคียโอตา', 'archaebacteria', 'อาร์เคียแบคทีเรีย'],
-        fill8: ['ออกซิเจน', 'o2', 'oxygen'],
-        fill9: ['triassic', 'ไทรแอสซิก', 'mesozoic'],
-        fill10: ['mesozoic', 'มีโซโซอิก', 'cretaceous'],
-        fill11: ['lipopolysaccharide', 'ลิโพโพลีแซคคาไรด์'],
-        fill12: ['บาง', 'thin']
-      };
-
-      let score = 0;
-      let total = 12;
-
-      for (let i = 1; i <= total; i++) {
-        const input = document.getElementById(`fill${i}`);
-        const userAns = input.value.trim().toLowerCase();
-        const validAns = answers[`fill${i}`];
-
-        if (validAns.some(ans => userAns.includes(ans))) {
-          input.style.borderColor = '#28a745';
-          input.style.backgroundColor = '#d4edda';
-          score++;
-        } else {
-          input.style.borderColor = '#dc3545';
-          input.style.backgroundColor = '#f8d7da';
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biology Interactive Learning - ความหลากหลายทางชีวภาพ อนุกรมวิธาน มอเนอรา & โพรทิสตา</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bio: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        leaf: '#059669',
+                    },
+                    fontFamily: {
+                        kanit: ['Kanit', 'sans-serif'],
+                        sarabun: ['Sarabun', 'sans-serif'],
+                    }
+                }
+            }
         }
-      }
+    </script>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, button, .font-heading {
+            font-family: 'Kanit', sans-serif;
+        }
+        .tab-active {
+            background-color: #16a34a;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
 
-      const resultBox = document.getElementById('fillResult');
-      resultBox.classList.remove('d-none');
-      resultBox.className = 'alert alert-info border-info';
-      resultBox.innerHTML = `<h5 class="fw-bold mb-2"><i class="fa-solid fa-square-poll-vertical me-2"></i>ผลการตรวจคะแนนส่วนเติมคำ:</h5>
-        <p class="mb-0">คุณทำได้ <strong>${score} / ${total}</strong> คะแนน คำตอบที่ถูกต้องถูกไฮไลท์ด้วยสีเขียวแล้วครับ</p>`;
-    }
-  </script>
+    <!-- Header / Navbar -->
+    <header class="bg-gradient-to-r from-bio-900 via-bio-800 to-bio-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-2 sm:mb-0">
+                <span class="p-2 bg-white/10 rounded-lg text-bio-200">
+                    <i class="fa-solid fa-dna text-2xl"></i>
+                </span>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-wide">Biology Interactive Learning</h1>
+                    <p class="text-xs text-bio-200 opacity-90">ชีววิทยา: สไลด์หน้า 1-58 (อนุกรมวิธาน มอเนอรา & โพรทิสตา)</p>
+                </div>
+            </div>
+            <span class="bg-bio-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-bio-400">
+                <i class="fa-solid fa-graduation-cap mr-1"></i> ม.ปลาย / สรุปเตรียมสอบ
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Navigation Bar -->
+    <div class="bg-white border-b border-slate-200 shadow-sm sticky top-[72px] z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center space-x-2 sm:space-x-4 py-3">
+                <button onclick="switchTab('lessons')" id="btn-tab-lessons" class="tab-active px-5 py-2.5 rounded-xl font-heading text-sm sm:text-base font-semibold transition-all duration-200 flex items-center">
+                    <i class="fa-solid fa-book-open mr-2"></i> บทเรียน (Lessons)
+                </button>
+                <button onclick="switchTab('summary')" id="btn-tab-summary" class="bg-slate-100 text-slate-700 hover:bg-slate-200 px-5 py-2.5 rounded-xl font-heading text-sm sm:text-base font-semibold transition-all duration-200 flex items-center">
+                    <i class="fa-solid fa-list-check mr-2"></i> สรุปเนื้อหา (Summary)
+                </button>
+                <button onclick="switchTab('quiz')" id="btn-tab-quiz" class="bg-slate-100 text-slate-700 hover:bg-slate-200 px-5 py-2.5 rounded-xl font-heading text-sm sm:text-base font-semibold transition-all duration-200 flex items-center">
+                    <i class="fa-solid fa-pen-to-square mr-2"></i> คลังข้อสอบ (Quiz & Practice)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- TAB 1: LESSONS -->
+        <section id="tab-lessons" class="space-y-8">
+            
+            <!-- Chapter 1 -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-bio-800 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-bio-100 text-bio-700 flex items-center justify-center text-sm mr-3 font-bold">1</span>
+                        ความหลากหลายทางชีวภาพ (Biodiversity)
+                    </h2>
+                    <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-semibold">หน้า 1-5</span>
+                </div>
+                <p class="text-slate-600 leading-relaxed mb-6">ความหลากหลายทางชีวภาพ หมายถึง การมีชนิด (species) หลากหลายชนิดมาอยู่ร่วมกัน ณ สถานที่หนึ่งหรือระบบนิเวศใดระบบนิเวศหนึ่ง ประกอบด้วย 3 องค์ประกอบหลัก:</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-bio-50 border border-bio-200 rounded-xl p-5">
+                        <div class="text-bio-700 font-bold mb-2 flex items-center">
+                            <i class="fa-solid fa-dna mr-2"></i> 1. ทางพันธุกรรม (Genetic Diversity)
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">ความแตกต่างระดับยีนในสิ่งมีชีวิตสปีชีส์เดียวกัน เช่น มนุษย์เรามีสีผิว สีตา กรุ๊ปเลือดต่างกัน หรือรูปแบบจุดบนตัวเต่าทอง</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5">
+                        <div class="text-emerald-700 font-bold mb-2 flex items-center">
+                            <i class="fa-solid fa-paw mr-2"></i> 2. ของสปีชีส์ (Species Diversity)
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">ความหลากหลายของชนิดสิ่งมีชีวิตที่อาศัยอยู่ร่วมกันในพื้นที่หนึ่ง เช่น ป่าแห่งหนึ่งมี เสือ ช้าง หมี โคอาลา นก และต้นไม้หลายชนิด</p>
+                    </div>
+                    <div class="bg-teal-50 border border-teal-200 rounded-xl p-5">
+                        <div class="text-teal-700 font-bold mb-2 flex items-center">
+                            <i class="fa-solid fa-mountain-sun mr-2"></i> 3. ของระบบนิเวศ (Ecological Diversity)
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">ความแตกต่างของถิ่นที่อยู่และสภาวะแวดล้อม เช่น ขั้วโลกน้ำแข็ง ทะเลทราย ป่าดิบชื้น ทะเล มหาสมุทร</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 2 -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-bio-800 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-bio-100 text-bio-700 flex items-center justify-center text-sm mr-3 font-bold">2</span>
+                        มาตราธรณีกาล หลักฐานวิวัฒนาการ และอนุกรมวิธาน
+                    </h2>
+                    <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-semibold">หน้า 6-27</span>
+                </div>
+                
+                <h3 class="text-lg font-bold text-slate-800 mb-3">1. มาตราธรณีกาล (Geologic Time Scale)</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">แบ่งออกเป็น 4 บรมยุค (Eon) ได้แก่ Hadean, Archean, Proterozoic (เริ่มพบสิ่งมีชีวิตเซลล์เดียว เช่น แบคทีเรียและสาหร่ายสีเขียวแกมน้ำเงิน) และ Phanerozoic ซึ่งบรมยุค Phanerozoic แบ่งออกเป็น 3 มหายุค (Era):</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 text-xs">
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                        <span class="font-bold text-bio-700 text-sm block mb-1">Paleozoic Era</span>
+                        เริ่มพบสัตว์ไม่มีกระดูกสันหลัง ปลามีขากรรไกร สัตว์สะเทินน้ำสะเทินบก ยุค Carboniferous มีเฟิร์นยักษ์และป่าไม้เจริญเต็มที่จนเกิดเป็นถ่านหิน แมลงปอยักษ์ ไทรโลไบต์สูญพันธุ์ตอนปลายยุคนี้
+                    </div>
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                        <span class="font-bold text-bio-700 text-sm block mb-1">Mesozoic Era</span>
+                        ยุคของสัตว์เลื้อยคลาน ไดโนเสาร์ พืชเมล็ดเปลือย เริ่มมีไม้ดอก และแอมโมนอยด์กับไดโนเสาร์สูญพันธุ์ตอนปลายยุค
+                    </div>
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                        <span class="font-bold text-bio-700 text-sm block mb-1">Cenozoic Era</span>
+                        ไม้ดอกเจริญเต็มที่ สัตว์เลี้ยงลูกด้วยนมแพร่หลาย ช้าง กวาง ม้า มนุษย์สมัยหิน และมนุษย์ปัจจุบัน
+                    </div>
+                </div>
+
+                <h3 class="text-lg font-bold text-slate-800 mb-3">2. หลักฐานและอนุกรมวิธาน (Taxonomy)</h3>
+                <div class="space-y-3 text-sm text-slate-600 mb-6">
+                    <p>• <strong>Homologous structure:</strong> โครงสร้างมาจากบรรพบุรุษเดียวกัน แม้ทำหน้าที่ต่างกัน (บอกความสัมพันธ์ทางวิวัฒนาการ) เช่น แขนคน ขาแมว ครีบวาฬ ปีกค้างคาว</p>
+                    <p>• <strong>Analogous structure:</strong> โครงสร้างกำเนิดต่างกัน แต่ทำหน้าที่เหมือนกัน เช่น ปีกค้างคาว ปีกนก ปีกผีเสื้อ</p>
+                    <p>• <strong>ลำดับขั้นอนุกรมวิธาน:</strong> Kingdom (อาณาจักร) → Phylum → Class → Order → Family → Genus → Species</p>
+                    <p>• <strong>ชื่อวิทยาศาสตร์ (Binomial Nomenclature):</strong> ริเริ่มโดย คาโรลัส ลินเนียส (Carolus Linnaeus) ประกอบด้วยชื่อสกุล (Genus) ขึ้นต้นด้วยตัวพิมพ์ใหญ่ + ชื่อสปีชีส์ (Specific epithet) ขึ้นต้นด้วยตัวพิมพ์เล็ก เขียนตัวเอนหรือขีดเส้นใต้แยกคำ เช่น <i>Homo sapiens</i></p>
+                    <p>• <strong>ไดโคโตมัสคีย์ (Dichotomous Key):</strong> ใช้ระบุชนิดสิ่งมีชีวิตโดยพิจิารณาความแตกต่างทีละคู่ ไม่สามารถบอกความสัมพันธ์ทางวิวัฒนาการได้</p>
+                </div>
+            </div>
+
+            <!-- Chapter 3 -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-bio-800 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-bio-100 text-bio-700 flex items-center justify-center text-sm mr-3 font-bold">3</span>
+                        กำเนิดชีวิตและวิวัฒนาการของเซลล์
+                    </h2>
+                    <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-semibold">หน้า 28-36</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600">
+                    <div class="border border-slate-200 rounded-xl p-5">
+                        <h4 class="font-bold text-slate-800 mb-2 text-base"><i class="fa-solid fa-vial-circle-check text-bio-600 mr-2"></i>วิวัฒนาการทางเคมี (Oparin & Miller)</h4>
+                        <p class="leading-relaxed mb-3">โอพารินเสนอว่าสิ่งมีชีวิตเกิดจากกระบวนการวิวัฒนาการทางเคมีช้าๆ สแตนเลย์ มิลเลอร์ พิสูจน์โดยใช้ชุดกลั่นกระตุ้นไฟฟ้าระหว่างแก๊ส CH₄, NH₃, H₂O, H₂ พบสารชีวโมเลกุลอย่างง่าย เช่น กรดอะมิโน และยูเรีย (สันนิษฐานว่า RNA เกิดก่อน DNA)</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl p-5">
+                        <h4 class="font-bold text-slate-800 mb-2 text-base"><i class="fa-solid fa-diagram-project text-bio-600 mr-2"></i>กำเนิดยูคาริโอต (Endosymbiotic Theory)</h4>
+                        <p class="leading-relaxed">1. เยื่อหุ้มเซลล์พับคอดเข้ามาล้อมรอบสารพันธุกรรม เกิดเป็นนิวเคลียสและ ER<br>
+                        2. <strong>ไมโทคอนเดรีย:</strong> เกิดจากเซลล์ใหญ่โอบล้อมจับกินโพรคาริโอตที่หายใจแบบใช้ออกซิเจนเข้าไปอยู่ร่วมกันแบบพึ่งพา (Endosymbiosis)<br>
+                        3. <strong>คลอโรพลาสต์:</strong> เกิดจากการจับกินโพรคาริโอตที่สังเคราะห์แสงได้ (เช่น ไซยาโนแบคทีเรีย)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 4 -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-bio-800 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-bio-100 text-bio-700 flex items-center justify-center text-sm mr-3 font-bold">4</span>
+                        อาณาจักรมอเนอรา (Kingdom Monera)
+                    </h2>
+                    <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-semibold">หน้า 37-58</span>
+                </div>
+                
+                <h3 class="text-lg font-bold text-slate-800 mb-3">แบคทีเรียและการแบ่งกลุ่ม</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">สิ่งมีชีวิตโพรคาริโอต ไม่มีเยื่อหุ้มนิวเคลียส ผนังเซลล์เป็น Peptidoglycan มี 3 รูปร่างหลัก: รูปท่อน (Bacillus), ทรงกลม (Coccus), รูปเกลียว (Spirillum)</p>
+                
+                <div class="space-y-4 text-xs text-slate-600">
+                    <div class="bg-bio-50/50 p-4 rounded-xl border border-bio-100">
+                        <span class="font-bold text-bio-800 text-sm block mb-1">1. อาร์เคียแบคทีเรีย (Archaebacteria)</span>
+                        ผนังเซลล์ไม่มี Peptidoglycan มักอยู่ในสภาพแวดล้อมสุดขั้ว เช่น Euryarchaeota (สร้างแก๊สมีเทน Methanogen / ชอบเค็มจัด Halophile) และ Crenarchaeota (ชอบอุณหภูมิสูงจัด Thermophile / ชอบกรดจัด Acidophile)
+                    </div>
+                    <div class="bg-bio-50/50 p-4 rounded-xl border border-bio-100">
+                        <span class="font-bold text-bio-800 text-sm block mb-1">2. ยูแบคทีเรีย (Eubacteria)</span>
+                        • <strong>Proteobacteria:</strong> แกรมลบ เช่น Alpha (Rhizobium ในปมรากถั่ว), Beta (Nitrosomonas ในไนตริฟิเคชัน), Gamma (Salmonella อาหารเป็นพิษ, Purple sulfur bacteria), Delta (Myxobacteria), Epsilon (Helicobacter pylori โรคกระเพาะ)<br>
+                        • <strong>Chlamydias:</strong> ปรสิตในเซลล์ ก่อโรคหนองในเทียม (Chlamydia trachomatis)<br>
+                        • <strong>Spirochetes:</strong> รูปเกลียว ก่อโรคซิฟิลิส (Treponema pallidum), โรคฉี่หนู (Leptospira)<br>
+                        • <strong>Gram-positive bacteria:</strong> ผนังเซลล์ Peptidoglycan หนา เช่น Lactobacillus (ผลิตกรดแลกติก), Streptomyces (ทำยาปฏิชีวนะ), Bacillus anthracis (โรคแอนแทรกซ์)<br>
+                        • <strong>Cyanobacteria:</strong> สังเคราะห์ด้วยแสงได้ มีคลอโรฟิลล์เอ ตรึงไนโตรเจนได้ เช่น Anabaena, Nostoc
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 5 -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-bio-800 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-bio-100 text-bio-700 flex items-center justify-center text-sm mr-3 font-bold">5</span>
+                        อาณาจักรโพรทิสตา (Kingdom Protista)
+                    </h2>
+                    <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-semibold">หน้า 59-87</span>
+                </div>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">สิ่งมีชีวิตกลุ่มยูคาริโอตแรกเริ่ม มีเยื่อหุ้มนิวเคลียส มีทั้งเซลล์เดียว รวมกลุ่ม (colony) หรือสายเซลล์ แบ่งตามการดำรงชีวิตเป็น 3 กลุ่ม:</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="border border-slate-200 p-4 rounded-xl">
+                        <span class="font-bold text-bio-700 text-sm block mb-1">1. คล้ายสัตว์ (Protozoa)</span>
+                        เป็นผู้บริโภค เช่น Diplomonadida (Giardia lamblia ลำไส้อักเสบ), Parabasala (Trichonympha ในลำไส้ปลวก), Euglenozoa (Euglena, Trypanosoma โรคเหงาหลับ), Alveolata (ไดโนแฟลเจลเลต ปรากฏการณ์ขี้ปลาวาฬ, Plasmodium โรคไข้มาลาเรีย, Paramecium ใช้ซิเลีย)
+                    </div>
+                    <div class="border border-slate-200 p-4 rounded-xl">
+                        <span class="font-bold text-bio-700 text-sm block mb-1">2. คล้ายพืช (Algae)</span>
+                        เป็นผู้ผลิต สังเคราะห์แสงได้ เช่น สาหร่ายสีน้ำตาล (มี fucoxanthin เช่น สาหร่ายเคลป์), ไดอะตอม (ผนังเซลล์มีซิลิกา 95% ซากเรียกว่า diatomaceous earth), สาหร่ายสีแดง (Rhodophyta มี phycoerythrin สกัดวุ้น), สาหร่ายสีเขียว (Chlorophyta เช่น Spirogyra)
+                    </div>
+                    <div class="border border-slate-200 p-4 rounded-xl">
+                        <span class="font-bold text-bio-700 text-sm block mb-1">3. คล้ายรา (Slime mold)</span>
+                        เป็นผู้ย่อยสลายสารอินทรีย์ ไม่มีคลอโรฟิลล์ เช่น ราเมือกชนิดพลาสโมเดียม (Plasmodial slime mold มีหลายนิวเคลียส) และราเมือกชนิดเซลลูลาร์ (Cellular slime mold)
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAB 2: SUMMARY -->
+        <section id="tab-summary" class="hidden space-y-6">
+            <div class="bg-emerald-800 text-white p-6 rounded-2xl shadow-sm mb-6">
+                <h2 class="text-2xl font-bold mb-2">สรุปย่อชีววิทยา (Cheat Sheet)</h2>
+                <p class="text-emerald-100 text-sm">รวมประเด็นเน้นย้ำ จุดออกสอบบ่อย และข้อควรระวังสำหรับสไลด์หน้า 1-58</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-bold text-bio-800 text-lg border-b pb-2"><i class="fa-solid fa-star text-amber-500 mr-2"></i>คีย์เวิร์ดออกสอบธรณีกาล & อนุกรมวิธาน</h3>
+                    <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                        <li>• <strong>ยุค Carboniferous (มหายุค Paleozoic):</strong> เกิดป่าเฟิร์นยักษ์ สมบูรณ์ กลายเป็นแหล่งถ่านหินสำคัญ</li>
+                        <li>• <strong>Homologous vs Analogous:</strong> Homologous = แขนคน/ครีบวาฬ/ปีกค้างคาว (บอกวิวัฒนาการได้) | Analogous = ปีกนก/ปีกผีเสื้อ (เกิดต่างกัน แต่บินได้เหมือนกัน)</li>
+                        <li>• <strong>ลำดับอนุกรมวิธาน:</strong> อาณาจักร → ไฟลัม → ชั้น → อันดับ → วงศ์ → สกุล → สปีชีส์ (Kingdom to Species)</li>
+                        <li>• <strong>ชื่อวิทยาศาสตร์:</strong> ลินเนียสจัดระบบทวินาม ตัวแรก Genus (พิมพ์ใหญ่) ตัวหลัง Specific epithet (พิมพ์เล็ก) ต้องเอียงหรือขีดเส้นใต้แยกคำ</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-bold text-bio-800 text-lg border-b pb-2"><i class="fa-solid fa-capsules text-bio-600 mr-2"></i>ข้อแตกต่างระหว่าง 3 โดเมน</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700">
+                                    <th class="p-2 border">ลักษณะ</th>
+                                    <th class="p-2 border">Bacteria</th>
+                                    <th class="p-2 border">Archaea</th>
+                                    <th class="p-2 border">Eukarya</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-600">
+                                <tr>
+                                    <td class="p-2 border font-semibold">เยื่อหุ้มนิวเคลียส</td>
+                                    <td class="p-2 border">ไม่มี</td>
+                                    <td class="p-2 border">ไม่มี</td>
+                                    <td class="p-2 border">มี</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 border font-semibold">Peptidoglycan</td>
+                                    <td class="p-2 border text-bio-700 font-bold">มี</td>
+                                    <td class="p-2 border">ไม่มี</td>
+                                    <td class="p-2 border">ไม่มี</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 border font-semibold">ชนิดไรโบโซม</td>
+                                    <td class="p-2 border">70S</td>
+                                    <td class="p-2 border">70S</td>
+                                    <td class="p-2 border">80S</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 border font-semibold">ยา Streptomycin</td>
+                                    <td class="p-2 border text-red-600 font-semibold">ยับยั้ง</td>
+                                    <td class="p-2 border">ไม่ยับยั้ง</td>
+                                    <td class="p-2 border">ไม่ยับยั้ง</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-bold text-bio-800 text-lg border-b pb-2"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-2"></i>ข้อควรระวัง! จุดที่มักโดนหลอก</h3>
+                    <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                        <li>• <strong>ไดโคโตมัสคีย์:</strong> ใช้สำหรับระบุชนิดเท่านั้น <u>ไม่สามารถบอกความสัมพันธ์ทางวิวัฒนาการได้</u></li>
+                        <li>• <strong>Cyanobacteria:</strong> เป็นแบคทีเรียโพรคาริโอต <u>ไม่มีคลอโรพลาสต์</u> แต่มีรงควัตถุคลอโรฟิลล์เอลอยอยู่ในไซโทพลาซึม</li>
+                        <li>• <strong>Archaebacteria:</strong> แม้จะเป็นโพรคาริโอต แต่มีลักษณะหลายอย่างคล้าย Eukarya เช่น มีโปรตีนฮีสโตนในบางชนิด และไม่ถูกยับยั้งโดยยาปฏิชีวนะ Streptomycin</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-bold text-bio-800 text-lg border-b pb-2"><i class="fa-solid fa-bug text-bio-600 mr-2"></i>แบคทีเรียเน้นจำที่มักเจอในข้อสอบ</h3>
+                    <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                        <li>• <strong>Rhizobium:</strong> แอลฟาโพรทีโอแบคทีเรีย อาศัยในปมรากถั่ว แบบภาวะพึ่งพากัน (Mutualism)</li>
+                        <li>• <strong>Lactobacillus:</strong> แบคทีเรียแกรมบวก รูปท่อน ผลิตกรดแลกติก หมักนมเปรี้ยว</li>
+                        <li>• <strong>Streptomyces:</strong> แบคทีเรียแกรมบวก นำมาผลิตยาปฏิชีวนะ</li>
+                        <li>• <strong>Helicobacter pylori:</strong> เอปซีลอนโพรทีโอแบคทีเรีย ทำให้เกิดโรคกระเพาะอาหารอักเสบ</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: QUIZ & PRACTICE -->
+        <section id="tab-quiz" class="hidden space-y-8">
+            
+            <!-- Quiz Part 1: Multiple Choice -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold text-bio-800">ส่วนที่ 1: ข้อสอบแบบเลือกตอบ / ตรวจสอบถูก-ผิด</h2>
+                        <p class="text-xs text-slate-500 mt-1">คลิกเลือกตัวเลือกเพื่อดูผลตรวจคำตอบและคำอธิบายทันที</p>
+                    </div>
+                    <span class="bg-bio-100 text-bio-800 text-xs px-3 py-1 rounded-full font-bold">5 ข้อ</span>
+                </div>
+
+                <div class="space-y-6 text-sm">
+                    <!-- Q1 -->
+                    <div id="q1-box" class="p-4 rounded-xl border border-slate-200 space-y-3">
+                        <p class="font-semibold text-slate-800">1. ความหลากหลายทางพันธุกรรม (Genetic Diversity) หมายถึงความหลากหลายของชนิดสิ่งมีชีวิตทั้งหมดที่อาศัยอยู่ในระบบนิเวศใดระบบนิเวศหนึ่ง ข้อความนี้ถูกต้องหรือไม่?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(1, false, 'ผิดครับ! ความหลากหลายของชนิดสิ่งมีชีวิตเรียกว่า ความหลากหลายของสปีชีส์ (Species Diversity) ส่วนความหลากหลายทางพันธุกรรมจะเน้นความแตกต่างระดับยีนภายในสปีชีส์เดียวกัน')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ก. ถูกต้อง</button>
+                            <button onclick="checkMCQ(1, true, 'ถูกต้องครับ! ข้อความนี้ไม่ถูกต้อง เพราะความหลากหลายทางพันธุกรรมต้องเป็นความแตกต่างระดับยีนในสิ่งมีชีวิตสปีชีส์เดียวกัน')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ข. ไม่ถูกต้อง (เป็นข้อความที่ผิด)</button>
+                        </div>
+                        <div id="q1-result" class="hidden p-3 rounded-lg text-xs leading-relaxed"></div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div id="q2-box" class="p-4 rounded-xl border border-slate-200 space-y-3">
+                        <p class="font-semibold text-slate-800">2. ยุคใดเป็นยุคที่มีป่าเฟิร์นยักษ์และพืชเจริญเติบโตเต็มที่จนกลายเป็นแหล่งถ่านหินที่สำคัญในปัจจุบัน?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(2, false, 'ผิดครับ! Triassic เป็นยุคเริ่มต้นของมหายุค Mesozoic')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ก. ยุค Triassic</button>
+                            <button onclick="checkMCQ(2, true, 'ถูกต้องครับ! ยุค Carboniferous ในมหายุค Paleozoic มีป่าเฟิร์นยักษ์อุดมสมบูรณ์มาก ซึ่งต่อมาทับถมกันกลายเป็นถ่านหิน')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ข. ยุค Carboniferous (มหายุค Paleozoic)</button>
+                            <button onclick="checkMCQ(2, false, 'ผิดครับ! Cretaceous เป็นยุคปลายของมหายุค Mesozoic ที่ไดโนเสาร์สูญพันธุ์')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ค. ยุค Cretaceous</button>
+                        </div>
+                        <div id="q2-result" class="hidden p-3 rounded-lg text-xs leading-relaxed"></div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div id="q3-box" class="p-4 rounded-xl border border-slate-200 space-y-3">
+                        <p class="font-semibold text-slate-800">3. ข้อใดจัดเป็น Homologous structure ที่แสดงถึงการมีบรรพบุรุษร่วมกัน?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(3, true, 'ถูกต้องครับ! แขนมนุษย์ ครีบวาฬ และปีกค้างคาว มีโครงสร้างกระดูกกำเนิดมาจากบรรพบุรุษเดียวกัน แม้จะปรับเปลี่ยนไปทำหน้าที่ต่างกัน')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ก. แขนมนุษย์ ครีบวาฬ และปีกค้างคาว</button>
+                            <button onclick="checkMCQ(3, false, 'ผิดครับ! ปีกนก ปีกค้างคาว และปีกผีเสื้อ จัดเป็น Analogous structure เพราะมีจุดกำเนิดต่างกันแต่ทำหน้าที่บินเหมือนกัน')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ข. ปีกนก ปีกค้างคาว และปีกผีเสื้อ</button>
+                            <button onclick="checkMCQ(3, false, 'ผิดครับ! ขาแมลงกับขาแมวมีจุดกำเนิดทางกายวิภาคต่างกันอย่างสิ้นเชิง')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ค. ขาตั๊กแตน ขาแมลงสาบ และขาแมว</button>
+                        </div>
+                        <div id="q3-result" class="hidden p-3 rounded-lg text-xs leading-relaxed"></div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div id="q4-box" class="p-4 rounded-xl border border-slate-200 space-y-3">
+                        <p class="font-semibold text-slate-800">4. ตามทฤษฎี Endosymbiotic Theory คลอโรพลาสต์ในเซลล์พืชเกิดขึ้นได้อย่างไร?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(4, false, 'ผิดครับ! นิวเคลียสและ ER เกิดจากการพับคอดของเยื่อหุ้มเซลล์ ไม่ใช่คลอโรพลาสต์')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ก. เกิดจากการพับคอดของเยื่อหุ้มเซลล์เข้ามาล้อมรอบสารพันธุกรรม</button>
+                            <button onclick="checkMCQ(4, true, 'ถูกต้องครับ! เซลล์ยูคาริโอตเริ่มแรกได้โอบล้อมจับกินโพรคาริโอตที่สังเคราะห์ด้วยแสงได้ (เช่น ไซยาโนแบคทีเรีย) เข้าไปในเซลล์ แล้วอาศัยอยู่ร่วมกันจนกลายเป็นคลอโรพลาสต์')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ข. เกิดจากเซลล์ยูคาริโอตจับกินโพรคาริโอตที่สังเคราะห์ด้วยแสงได้ (เช่น ไซยาโนแบคทีเรีย)</button>
+                            <button onclick="checkMCQ(4, false, 'ผิดครับ! การจับกินโพรคาริโอตที่ใช้ออกซิเจนคือจุดกำเนิดของไมโทคอนเดรีย')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ค. เกิดจากเซลล์ยูคาริโอตจับกินโพรคาริโอตที่หายใจแบบใช้ออกซิเจน</button>
+                        </div>
+                        <div id="q4-result" class="hidden p-3 rounded-lg text-xs leading-relaxed"></div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div id="q5-box" class="p-4 rounded-xl border border-slate-200 space-y-3">
+                        <p class="font-semibold text-slate-800">5. ยาปฏิชีวนะ Streptomycin มีคุณสมบัติยับยั้งการเจริญเติบโตของสิ่งมีชีวิตกลุ่มใด?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(5, true, 'ถูกต้องครับ! ยา Streptomycin จะยับยั้งเฉพาะแบคทีเรียในโดเมน Bacteria เท่านั้น แต่ไม่ยับยั้งโดเมน Archaea และ Eukarya')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ก. โดเมน Bacteria เท่านั้น</button>
+                            <button onclick="checkMCQ(5, false, 'ผิดครับ! โดเมน Archaea ไม่ถูกยับยั้งโดย Streptomycin')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ข. โดเมน Bacteria และ Archaea</button>
+                            <button onclick="checkMCQ(5, false, 'ผิดครับ! สิ่งมีชีวิตยูคาริโอตไม่ถูกยับยั้งโดยยาชนิดนี้')" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition">ค. ทุกโดเมนสิ่งมีชีวิต</button>
+                        </div>
+                        <div id="q5-result" class="hidden p-3 rounded-lg text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Part 2: Fill in the Blanks -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold text-bio-800">ส่วนที่ 2: ข้อสอบแบบเติมคำในช่องว่าง (ถอดแบบจากข้อสอบจริงในรูปภาพ)</h2>
+                        <p class="text-xs text-slate-500 mt-1">พิมพ์คำตอบลงในช่องว่าง แล้วกดปุ่มตรวจคำตอบด้านล่าง</p>
+                    </div>
+                    <span class="bg-bio-100 text-bio-800 text-xs px-3 py-1 rounded-full font-bold">7 ข้อ</span>
+                </div>
+
+                <div class="space-y-5 text-sm text-slate-700">
+                    <p class="leading-loose">
+                        1. มหายุคที่มีสิ่งมีชีวิตมีความหลากหลายมากที่สุด คือ มหายุค 
+                        <input type="text" id="fb1" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-36" placeholder="พิมพ์คำตอบ">
+                        และมหายุค/บรมยุคที่มีสิ่งมีชีวิตน้อยที่สุด คือ 
+                        <input type="text" id="fb2" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-36" placeholder="พิมพ์คำตอบ">
+                    </p>
+
+                    <p class="leading-loose">
+                        2. มหายุคที่เต็มไปด้วยซากพืชและกลายเป็นแหล่งถ่านหินในปัจจุบัน คือ มหายุค 
+                        <input type="text" id="fb3" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-36" placeholder="พิมพ์คำตอบ">
+                    </p>
+
+                    <p class="leading-loose">
+                        3. แบคทีเรีย <i>Lactobacillus</i> sp. เป็นแบคทีเรียแกรม 
+                        <input type="text" id="fb4" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-24" placeholder="บวก/ลบ">
+                        ที่มีรูปร่างแบบ 
+                        <input type="text" id="fb5" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-28" placeholder="ท่อน/กลม/เกลียว">
+                        ซึ่งเมื่อย้อมสีแกรมจะติดสี 
+                        <input type="text" id="fb6" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-28" placeholder="ระบุสี">
+                    </p>
+
+                    <p class="leading-loose">
+                        4. แบคทีเรียกลุ่ม 
+                        <input type="text" id="fb7" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-40" placeholder="ระบุชื่อกลุ่ม">
+                        เป็นแบคทีเรียที่สามารถพบได้ในบริเวณที่มีความเค็มจัด และบริเวณที่มีสภาพไร้แก๊ส O₂
+                    </p>
+
+                    <p class="leading-loose">
+                        5. ไดโนเสาร์เริ่มพบในยุค 
+                        <input type="text" id="fb8" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-32" placeholder="ชื่อยุค">
+                        และสูญพันธุ์ในปลายมหายุค 
+                        <input type="text" id="fb9" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-32" placeholder="ชื่อมหายุค">
+                    </p>
+
+                    <p class="leading-loose">
+                        6. เสือและปลาจัดเป็นสิ่งมีชีวิตที่อยู่ในอันดับชั้นร่วมกันในระดับไฟลัม 
+                        <input type="text" id="fb10" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-36" placeholder="ระบุชื่อไฟลัม">
+                    </p>
+
+                    <p class="leading-loose">
+                        7. แบคทีเรียแกรมบวก ย้อมติดสีม่วง/น้ำเงิน เนื่องจากมีผนังเซลล์ 
+                        <input type="text" id="fb11" class="border-b-2 border-bio-500 px-2 py-0.5 text-center font-bold text-bio-800 focus:outline-none w-36" placeholder="ชื่อสาร">
+                        ที่หนามาก
+                    </p>
+
+                    <div class="pt-4">
+                        <button onclick="checkFillBlanks()" class="bg-bio-600 hover:bg-bio-700 text-white font-bold font-heading px-6 py-2.5 rounded-xl transition shadow-md">
+                            <i class="fa-solid fa-check-circle mr-2"></i> ตรวจคำตอบส่วนเติมคำ
+                        </button>
+                    </div>
+
+                    <div id="fill-blank-results" class="hidden p-4 rounded-xl text-xs leading-relaxed mt-4"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Part 3: Essay Question -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-xl font-bold text-bio-800">ส่วนที่ 3: ข้อสอบเขียนบรรยายเชิงวิเคราะห์ (ข้อเขียนในกระดาษข้อสอบจริง)</h2>
+                    <p class="text-xs text-slate-500 mt-1">ถอดโจทย์มาจากข้อสอบในรูปภาพกระดาษสอบจริง</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p class="font-bold text-slate-800 text-sm mb-2">โจทย์ข้อเขียน (3 คะแนน):</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            "หากนักเรียนต้องการพิสูจน์ว่าสิ่งมีชีวิตใหม่ที่นักเรียนค้นพบเป็นสิ่งมีชีวิตประเภทโพรคาริโอต หรือยูคาริโอต นักเรียนสามารถใช้หลักเกณฑ์ใดในการพิสูจน์ได้บ้าง จงยกตัวอย่างมา 1 เกณฑ์ พร้อมอธิบายประกอบ"
+                        </p>
+                    </div>
+
+                    <div>
+                        <label for="essay-ans" class="block text-xs font-semibold text-slate-700 mb-1">พิมพ์คำตอบของคุณที่นี่เพื่อฝึกเขียน:</label>
+                        <textarea id="essay-ans" rows="4" class="w-full p-3 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-bio-500 focus:outline-none" placeholder="เช่น ใช้เกณฑ์เยื่อหุ้มนิวเคลียส โดยถ้าเป็นโพรคาริโอตจะไม่มีเยื่อหุ้มนิวเคลียส..."></textarea>
+                    </div>
+
+                    <div>
+                        <button onclick="toggleEssaySolution()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold font-heading px-5 py-2 rounded-xl text-xs transition">
+                            <i class="fa-solid fa-lightbulb text-amber-400 mr-2"></i> ดูแนวคำตอบและเกณฑ์การให้คะแนนเต็ม
+                        </button>
+                    </div>
+
+                    <div id="essay-solution" class="hidden bg-emerald-50 border border-emerald-200 p-5 rounded-xl text-xs text-slate-700 space-y-3">
+                        <p class="font-bold text-emerald-800 text-sm"><i class="fa-solid fa-circle-check mr-2"></i>แนวทางการตอบ (สามารถเลือกตอบเกณฑ์ใดเกณฑ์หนึ่งต่อไปนี้ได้คะแนนเต็ม):</p>
+                        <ul class="space-y-2 leading-relaxed pl-4 list-disc">
+                            <li><strong>เกณฑ์ที่ 1: การมีเยื่อหุ้มนิวเคลียส (Nuclear Membrane)</strong><br>
+                            - หากเป็นเซลล์โพรคาริโอต จะ<u>ไม่มีเยื่อหุ้มนิวเคลียส</u> สารพันธุกรรมลอยอยู่ในไซโทพลาซึม (นิวคลีออยด์)<br>
+                            - หากเป็นเซลล์ยูคาริโอต จะ<u>มีเยื่อหุ้มนิวเคลียส</u> ล้อมรอบสารพันธุกรรมไว้อย่างชัดเจน</li>
+                            
+                            <li><strong>เกณฑ์ที่ 2: การมีออร์แกเนลล์ที่มีเยื่อหุ้ม (Membrane-bound Organelles)</strong><br>
+                            - หากเป็นโพรคาริโอต จะ<u>ไม่มีออร์แกเนลล์ที่มีเยื่อหุ้ม</u> เช่น ไมโทคอนเดรีย คลอโรพลาสต์ ER<br>
+                            - หากเป็นยูคาริโอต จะ<u>มีออร์แกเนลล์ที่มีเยื่อหุ้ม</u> ทำหน้าที่เฉพาะภายในเซลล์</li>
+
+                            <li><strong>เกณฑ์ที่ 3: สารประกอบ Peptidoglycan ในผนังเซลล์ และลักษณะ DNA</strong><br>
+                            - แบคทีเรียโพรคาริโอตส่วนใหญ่มีสาร Peptidoglycan ในผนังเซลล์ DNA เป็นวงปิด (Circular DNA) และไม่มีโปรตีนฮีสโตน<br>
+                            - ยูคาริโอต DNA เป็นเส้นตรง (Linear DNA) มีโปรตีนฮีสโตนพันรอบเป็นโครโมโซม</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white border-t border-slate-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400 space-y-2">
+            <p>BioPakky Learning Hub - สื่อการเรียนรู้ชีววิทยาแบบอินเทอร์แอคทีฟ</p>
+            <p class="text-slate-500">เรียบเรียงเนื้อหาจากเอกสารประกอบการเรียนสไลด์หน้า 1-58 และแนวข้อสอบจริง</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript logic -->
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.getElementById('tab-lessons').classList.add('hidden');
+            document.getElementById('tab-summary').classList.add('hidden');
+            document.getElementById('tab-quiz').classList.add('hidden');
+
+            // Reset buttons
+            const btns = ['lessons', 'summary', 'quiz'];
+            btns.forEach(b => {
+                const btn = document.getElementById(`btn-tab-${b}`);
+                btn.className = "bg-slate-100 text-slate-700 hover:bg-slate-200 px-5 py-2.5 rounded-xl font-heading text-sm sm:text-base font-semibold transition-all duration-200 flex items-center";
+            });
+
+            // Show selected tab & activate button
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-tab-${tabName}`);
+            activeBtn.className = "tab-active px-5 py-2.5 rounded-xl font-heading text-sm sm:text-base font-semibold transition-all duration-200 flex items-center";
+        }
+
+        function checkMCQ(qNum, isCorrect, explanation) {
+            const resBox = document.getElementById(`q${qNum}-result`);
+            resBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-red-50', 'text-red-800', 'border-red-200');
+            
+            if (isCorrect) {
+                resBox.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+                resBox.innerHTML = `<span class="font-bold"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> ถูกต้อง!</span> ${explanation}`;
+            } else {
+                resBox.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+                resBox.innerHTML = `<span class="font-bold"><i class="fa-solid fa-circle-xmark text-red-600 mr-1"></i> ยังไม่ถูกต้อง!</span> ${explanation}`;
+            }
+        }
+
+        function checkFillBlanks() {
+            const keys = {
+                fb1: ['cenozoic', 'ซีโนโซอิก', 'มีโซโซอิก', 'mesozoic'],
+                fb2: ['hadean', 'เฮเดียน', 'archean', 'อาร์เคียน'],
+                fb3: ['paleozoic', 'พาลีโอโซอิก'],
+                fb4: ['บวก', 'positive'],
+                fb5: ['ท่อน', 'bacillus'],
+                fb6: ['ม่วง', 'น้ำเงิน', 'purple'],
+                fb7: ['euryarchaeota', 'ยูริอาร์เคียโอตา', 'archaebacteria', 'อาร์เคียแบคทีเรีย'],
+                fb8: ['triassic', 'ไทรแอสซิก'],
+                fb9: ['mesozoic', 'มีโซโซอิก'],
+                fb10: ['chordata', 'คอร์ดาตา'],
+                fb11: ['peptidoglycan', 'เพปทิโดไกลแคน']
+            };
+
+            let score = 0;
+            let total = 11;
+
+            for (let i = 1; i <= total; i++) {
+                const input = document.getElementById(`fb${i}`);
+                const val = input.value.trim().toLowerCase();
+                const validList = keys[`fb${i}`];
+
+                if (validList.some(k => val.includes(k))) {
+                    input.className = "border-b-2 border-emerald-500 bg-emerald-50 px-2 py-0.5 text-center font-bold text-emerald-700 focus:outline-none w-36";
+                    score++;
+                } else {
+                    input.className = "border-b-2 border-red-500 bg-red-50 px-2 py-0.5 text-center font-bold text-red-700 focus:outline-none w-36";
+                }
+            }
+
+            const resDiv = document.getElementById('fill-blank-results');
+            resDiv.classList.remove('hidden');
+            resDiv.className = "p-4 rounded-xl text-xs leading-relaxed mt-4 bg-bio-50 border border-bio-200 text-bio-900";
+            resDiv.innerHTML = `<p class="font-bold text-sm mb-1"><i class="fa-solid fa-square-poll-vertical text-bio-600 mr-2"></i>ผลการตรวจคะแนนส่วนเติมคำ:</p>
+            <p>คุณทำได้ <strong>${score} / ${total}</strong> คะแนน (ช่องสีเขียวคือตอบถูกต้อง ช่องสีแดงคือต้องทบทวนเพิ่มเติม)</p>`;
+        }
+
+        function toggleEssaySolution() {
+            const sol = document.getElementById('essay-solution');
+            sol.classList.toggle('hidden');
+        }
+    </script>
 </body>
 </html>
